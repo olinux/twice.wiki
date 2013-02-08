@@ -2,10 +2,23 @@ This page shows how you can start with the development of collaborative web-appl
 ##Installation Instructions
 To make use of the toolkit, check out the GIT repository into a local folder on your computer. Although it is possible to use other IDEs, we are using Eclipse and therefore integration is tested with this IDE. Therefore, the following steps are showing the example how to get the code running with Eclipse.
 
-1. Download Eclipse for JEE Developers from https://www.eclipse.org/downloads/ (you can use other versions as well but make sure, that the WTP is installed)
+1. Download Eclipse for JEE Developers from _https://www.eclipse.org/downloads/_ (you can use other versions as well but make sure, that the WTP is installed)
 1. Create a new workspace (define a different folder from the one into which you have cloned the GIT repository)
-1. Install the Eclipse plugin "Maven integration for Eclipse WTP" from market place
-1. Install the Eclipse plugin "Google Plugin"
-1. Optionally install the Eclipse plugin "EGit" for Git integration of the projects
-1. Import "Existing projects" into Eclipse from your cloned GIT repository folder
-1. Run a "Maven update project" over all projects.
+1. Install the Eclipse plugin **Maven integration for Eclipse WTP** from market place
+1. Install the Eclipse plugin **Google Plugin**
+1. Optionally install the Eclipse plugin **EGit** for Git integration of the projects
+1. Import **Existing projects**  into Eclipse from your cloned GIT repository folder (we recommend to include all of them)
+1. Run a **Maven update project** over all projects.
+
+You could start the web application by simply clicking on **Run As > Web Application** now, but, since several modules make use of the new Servlet 3.0 annotations (it is very comfortable not to need to keep track of the servlet mappings in multiple projects within a single web.xml) and makes use of web sockets if available, we recommend to execute the application on an external server instead of the inbuilt Jetty server of the Google Development Mode. You therefore should:
+
+1. Download the servlet container of your choice (we recommend Tomcat 7.0 or newer: _http://tomcat.apache.org/download-70.cgi_)
+1. Install it at some place on your computer and configure it if necessary (e.g. if the standard ports are already in use)
+1. Configure your server in Eclipse ( **Window -> Preferences -> Server -> Runtime Environments** )
+1. Start the web application on the server ( **Run As -> Run on server** )
+1. Start the GWT mode of the web application ( **Run As -> Web Application (running on an external server)** )
+1. Define the **External server root** if necessary and start
+1. If you run the application for the first time (or if you execute it after a "Maven update project", you might get an error message that a folder does not exist. If so, you have to configure the GWT-launcher. Go to **Run -> Run configurations...** choose your launch configuration, go to the **Arguments** tab and change the value of the **-war** property to **SOMEPATHONYOURMACHINE/target/m2e-wtp/web-resources**
+1. If you launch the configuration through **Run As -> Web Application (running on an external server)** now, the error message should disappear and the development mode should launch.
+
+For further details about how to develop with the Google Development Mode, please visit _https://developers.google.com/web-toolkit/_
