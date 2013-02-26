@@ -26,5 +26,5 @@ You could start the web application by simply clicking on **Run As > Web Applica
 
 For further details about how to develop with the Google Development Mode, please visit _https://developers.google.com/web-toolkit/_
 
-### Modules
+## Modules
 There are multiple modules available fulfilling specific purposes in terms of provided collaborative functionalities. To get an overview about the different modules as well as their dependencies, we recommend to visit the [Maven Sites](http://olinux.github.com/twice/twice/index.html).
