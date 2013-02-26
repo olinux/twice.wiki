@@ -26,7 +26,12 @@ You could start the web application by simply clicking on **Run As > Web Applica
 
 For further details about how to develop with the Google Development Mode, please visit _https://developers.google.com/web-toolkit/_
 
-## Modules
+# Modules
 There are multiple modules available fulfilling specific purposes in terms of provided collaborative functionalities. To get an overview about the different modules as well as their dependencies, we recommend to visit the [Maven Sites](http://olinux.github.com/twice/twice/index.html).
 
 The documentation is not yet complete and will continuously be improved.
+
+# Examples of application(s)
+Next to the actual functionality projects, you will find projects with the name pattern _"xxxStandalone"_. These are examples of how to apply the functionalities of a specific module. These projects are deployable as WAR-files. 
+
+As a more complete application, you find our show case application _MindMap_ in the code repository as well. This application has been evaluated in an educational setting and provides fundamental functionalities for collaborative mindmap sessions involving a shared screen and multiple client devices.
