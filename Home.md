@@ -28,3 +28,5 @@ For further details about how to develop with the Google Development Mode, pleas
 
 ## Modules
 There are multiple modules available fulfilling specific purposes in terms of provided collaborative functionalities. To get an overview about the different modules as well as their dependencies, we recommend to visit the [Maven Sites](http://olinux.github.com/twice/twice/index.html).
+
+The documentation is not yet complete and will continuously be improved.
