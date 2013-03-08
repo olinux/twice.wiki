@@ -38,6 +38,15 @@ Currently, the multi pointer functionality requires the execution of a python we
 
 ## Library modules
 Some modules are library modules. They only contain programming logic but do not have their own entry point or HTML page through which they would be accessible. If you want to integrate remote procedure services in such a library, you have to be aware, that the @RemoteServiceRelativePath annotation can not be used as in standards mode. This is, because you can not foresee the path the servlet will have in the application it is used. If your library module is called "foo" and your RemoteServiceRelativePath is "bar". You would define the servlet path of the server side implementation as "/foo/bar". But if you are using that library in your actual application (by inheriting it) and the module of that application is "xyz", the request will be sent to "xyz/bar" and therefore, the servlet will not respond properly. To solve this issue, we recommend to define the RemoteServiceRelativePath as "../foo/bar". Now the application xyz will request the path "/xyz/../foo/bar" which corresponds to "/foo/bar" and therefore actually calls our predefined servlet. It is good practice to use a well distinguishable path, since all inherited modules will end-up by using the same root - if two modules do have the same path by accident, this might result in errors at runtime.
+To make things even more beautiful, we recommend to handle the RPC-mappings the following way:
+
+Define a static, final variable with the actual path in your RemoteService interface:
+`@RemoteServiceRelativePath(".." + YourService.PATH)
+public interface YourService extends RemoteService {
+	public static final String PATH = "/yourLibraryModule/yourService";`
+and reuse this static variable in the remote service servlet:
+`@WebServlet(urlPatterns = { YourService.PATH })
+public class YourServiceImpl extends RemoteServiceServlet implements YourService {`
 
 # Examples of application(s)
 Next to the actual functionality projects, you will find projects with the name pattern _"xxxStandalone"_. These are examples of how to apply the functionalities of a specific module. These projects are deployable as WAR-files. 
