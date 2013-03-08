@@ -33,6 +33,9 @@ There are multiple modules available fulfilling specific purposes in terms of pr
 
 The documentation is not yet complete and will continuously be improved.
 
+## Known issues
+Currently, the multi pointer functionality requires the execution of a python web socket server. This server is provided in the package "MouseControlPython". The server should be started with the _start.sh_ or _start.bat_ (depending on the OS that you are using) with the additional port number (which should be defined as the port of the Java web container + 1 (if e.g. your Tomcat server runs on port 8080, the web socket server should run on 8081). Although the _start.sh_ has been successfully tested on Linux systems, we have found issues when executing that script on Mac OS X. Since there is currently work going on to remove the requirement of the Python web socket server, we will not fix that shell script anymore (although if somebody has fixed it, we would definitively update it at this place). At the very moment, a work around is to just hard code the installation specific path of the referenced python script. 
+
 # Examples of application(s)
 Next to the actual functionality projects, you will find projects with the name pattern _"xxxStandalone"_. These are examples of how to apply the functionalities of a specific module. These projects are deployable as WAR-files. 
 
