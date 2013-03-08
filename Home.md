@@ -41,12 +41,15 @@ Some modules are library modules. They only contain programming logic but do not
 To make things even more beautiful, we recommend to handle the RPC-mappings the following way:
 
 Define a static, final variable with the actual path in your RemoteService interface:
-`@RemoteServiceRelativePath(".." + YourService.PATH)
-public interface YourService extends RemoteService {
-	public static final String PATH = "/yourLibraryModule/yourService";`
+
+    @RemoteServiceRelativePath(".." + YourService.PATH)
+    public interface YourService extends RemoteService {
+         public static final String PATH = "/yourLibraryModule/yourService";
+
 and reuse this static variable in the remote service servlet:
-`@WebServlet(urlPatterns = { YourService.PATH })
-public class YourServiceImpl extends RemoteServiceServlet implements YourService {`
+
+    @WebServlet(urlPatterns = { YourService.PATH })
+    public class YourServiceImpl extends RemoteServiceServlet implements YourService {
 
 # Examples of application(s)
 Next to the actual functionality projects, you will find projects with the name pattern _"xxxStandalone"_. These are examples of how to apply the functionalities of a specific module. These projects are deployable as WAR-files. 
