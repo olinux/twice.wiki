@@ -3,7 +3,7 @@ Welcome to the wiki of TWICE - Toolkit for Web-based Interactive Collaborative E
 # Getting started
 This page shows how you can start with the development of collaborative web-applications in short time.
 ##Installation Instructions
-For an instructional tutorial video of how to set up the environment and how to launch the show case application, please visit the video section of [this](http://diuf.unifr.ch/main/pai/people/oliver-schmid) page.
+For an instructional tutorial video of how to set up the environment and how to launch the show case application, please visit the video section of [this](http://www.olischmid.ch/projekte.html#twicevideo) page.
 
 To make use of the toolkit, check out the GIT repository into a local folder on your computer. Although it is possible to use other IDEs, we are using Eclipse and therefore integration is tested with this IDE. Therefore, the following steps are showing the example how to get the code running with Eclipse.
 
